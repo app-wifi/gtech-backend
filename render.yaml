@@ -1,0 +1,25 @@
+# ── Render.com — One-click deploy ────────────────────────────
+# ارفع هذا الملف مع المشروع على GitHub
+# ثم اختر "New → Blueprint" على Render وسيقرأه تلقائياً
+
+services:
+  - type: web
+    name: gtech-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql+asyncpg://neondb_owner:npg_o2fHdGPZ5EQs@ep-round-darkness-aqyuf7wm.c-8.us-east-1.aws.neon.tech/neondb?sslmode=require
+      - key: SECRET_KEY
+        generateValue: true          # Render يولده تلقائياً
+      - key: ADMIN_USERNAME
+        value: alaa_gtech
+      - key: ADMIN_PASSWORD
+        sync: false                  # ستدخله يدوياً في Dashboard
+      - key: DEBUG
+        value: "false"
+      - key: KILL_SWITCH_ACTIVE
+        value: "false"
